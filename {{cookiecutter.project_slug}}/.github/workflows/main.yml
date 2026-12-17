@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
       - uses: prefix-dev/setup-pixi@ba3bb36eb2066252b2363392b7739741bb777659 # v0.8.1
         with:
-          pixi-version: v0.39.4
+          pixi-version: v0.81.0
           cache: true
       - run: pixi run typing
 
@@ -53,8 +53,16 @@ jobs:
           persist-credentials: false
       - uses: prefix-dev/setup-pixi@ba3bb36eb2066252b2363392b7739741bb777659 # v0.8.1
         with:
-          pixi-version: v0.39.4
-          cache: true
+          pixi-version: v0.81.0
+          run-install: false
+
+      - name: Select and verify Python
+        env:
+          PYTHON_VERSION: ${{ matrix.python-version }}
+        shell: bash -l {0}
+        run: |
+          pixi add "python=$PYTHON_VERSION.*"
+          pixi run python -c 'import os, sys; assert ".".join(map(str, sys.version_info[:2])) == os.environ["PYTHON_VERSION"], sys.version'
 
       - name: Run tests and doctests.
         shell: bash -l {0}
