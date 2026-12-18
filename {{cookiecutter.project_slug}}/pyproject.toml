@@ -41,6 +41,7 @@ platforms = ["win-64", "linux-64", "osx-64", "osx-arm64"]
 [tool.pixi.tasks]
 
 [tool.pixi.dependencies]
+python = "{{ cookiecutter.python_version }}.*"
 pytask = ">=0.5.0"
 
 [tool.pixi.pypi-dependencies]

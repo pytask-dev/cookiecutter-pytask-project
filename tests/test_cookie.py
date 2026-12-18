@@ -2,6 +2,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tomllib
 
 import pytest
 
@@ -16,15 +17,20 @@ def _find_executable(name: str) -> str:
     return executable
 
 
-def test_bake_project(cookies):
-    result = cookies.bake(
-        extra_context={"project_slug": "helloworld", "python_version": _PYTHON_VERSION},
-    )
+@pytest.mark.parametrize(
+    ("context", "expected"),
+    [({}, "3.15.*"), ({"python_version": "3.12"}, "3.12.*")],
+)
+def test_bake_project(cookies, context, expected):
+    result = cookies.bake(extra_context={"project_slug": "helloworld", **context})
 
     assert result.exit_code == 0
     assert result.exception is None
     assert result.project_path.name == "helloworld"
     assert result.project_path.is_dir()
+
+    manifest = tomllib.loads((result.project_path / "pyproject.toml").read_text())
+    assert manifest["tool"]["pixi"]["dependencies"]["python"] == expected
 
 
 def test_remove_readthedocs(cookies):

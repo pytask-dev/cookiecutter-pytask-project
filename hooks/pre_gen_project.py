@@ -4,7 +4,7 @@ import re
 
 MODULE_REGEX = r"^[_a-zA-Z][_a-zA-Z0-9]*$"
 ENVIRON_REGEX = r"^[-_a-zA-Z0-9]*$"
-PYTHONVERSION_REGEX = r"^(3\.(1[1-4])(\.[0-9]{1,2})?)$"
+PYTHONVERSION_REGEX = r"^(3\.(1[1-5])(\.[0-9]{1,2})?)$"
 PYTHONVERSION_MIN = "3.11"
 
 EXCEPTION_MSG_MODULE_NAME = """

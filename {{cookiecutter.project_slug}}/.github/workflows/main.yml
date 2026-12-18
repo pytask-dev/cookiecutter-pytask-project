@@ -36,7 +36,7 @@ jobs:
 
   run-tests:
 
-    name: Run tests for ${{ matrix.os }} on ${{ matrix.python-version }}
+    name: Run tests for ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
@@ -45,7 +45,6 @@ jobs:
       fail-fast: false
       matrix:
         os: ['ubuntu-latest', 'macos-latest', 'windows-latest']
-        python-version: ['3.11', '3.12', '3.13', '3.14']
 
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
@@ -54,19 +53,11 @@ jobs:
       - uses: prefix-dev/setup-pixi@ba3bb36eb2066252b2363392b7739741bb777659 # v0.8.1
         with:
           pixi-version: v0.81.0
-          run-install: false
-
-      - name: Select and verify Python
-        env:
-          PYTHON_VERSION: ${{ matrix.python-version }}
-        shell: bash -l {0}
-        run: |
-          pixi add "python=$PYTHON_VERSION.*"
-          pixi run python -c 'import os, sys; assert ".".join(map(str, sys.version_info[:2])) == os.environ["PYTHON_VERSION"], sys.version'
+          cache: true
 
       - name: Run tests and doctests.
         shell: bash -l {0}
-        run: pixi run test
+        run: pixi run test --cov-report=xml
 
       - name: Upload coverage report
         uses: codecov/codecov-action@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238 # v4
