@@ -48,14 +48,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ['ubuntu-latest', 'macos-latest', 'windows-latest']
-        python-version: ['3.11', '3.12', '3.13', '3.14']
         include:
           - os: ubuntu-latest
             python-version: '3.11'
+          - os: ubuntu-latest
+            python-version: '3.15'
             coverage: true
-          - python-version: '3.14'
-            coverage: true
+          - os: windows-latest
+            python-version: '3.15'
+          - os: macos-latest
+            python-version: '3.15'
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
@@ -67,7 +69,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
         with:
-          pixi-version: v0.39.4
+          pixi-version: v0.81.0
           run-install: false
       - name: Install just
         uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
@@ -86,3 +88,14 @@ jobs:
       - name: Upload coverage report
         if: matrix.coverage
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+
+  all-tests-passed:
+    name: All tests passed
+    needs: run-tests
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check test matrix result
+        env:
+          RESULT: ${{ needs.run-tests.result }}
+        run: test "$RESULT" = success

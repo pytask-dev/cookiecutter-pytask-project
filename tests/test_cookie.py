@@ -95,6 +95,13 @@ def test_check_pixi_and_run_all_checks(cookies):
     assert result.exit_code == 0
     assert result.exception is None
 
+    # Run tests.
+    subprocess.run((pixi, "run", "test"), cwd=result.project_path, check=True)
+
+    # Lint and build the documentation once in the default Linux environment.
+    if sys.platform != "linux" or _PYTHON_VERSION != "3.15":
+        return
+
     # Switch branch before pre-commit because otherwise failure because on main
     # branch.
     subprocess.run(
@@ -120,9 +127,6 @@ def test_check_pixi_and_run_all_checks(cookies):
         cwd=result.project_path,
         check=True,
     )
-
-    # Run tests.
-    subprocess.run((pixi, "run", "test"), cwd=result.project_path, check=True)
 
     # Test building documentation
     subprocess.run((pixi, "run", "docs"), cwd=result.project_path, check=True)
