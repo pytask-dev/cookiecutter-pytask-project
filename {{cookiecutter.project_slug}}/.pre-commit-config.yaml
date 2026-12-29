@@ -29,9 +29,9 @@ repos:
     -   id: python-use-type-annotations
     -   id: text-unicode-replacement-char
 -   repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 5ba58aca0bd5bc7c0e1c0fc45af2e88d6a2bde83  # frozen: v0.14.10
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
     hooks:
-      - id: ruff
+      - id: ruff-check
       - id: ruff-format
 -   repo: https://github.com/executablebooks/mdformat
     rev: 2d496dbc18e31b83a1596685347ffe0b6041daf0  # frozen: 1.0.0
@@ -54,7 +54,7 @@ repos:
         args: [--wrap, "88"]
         files: (docs/.)
 -   repo: https://github.com/crate-ci/typos
-    rev: 8c8e22d89dd18944c92a8d056d79d662889e6822  # frozen: v1.40.1
+    rev: 8b391c196c2711a727fc315f8746b2257df46920  # frozen: v1.53.0
     hooks:
     -   id: typos
 -   repo: https://github.com/zizmorcore/zizmor-pre-commit
