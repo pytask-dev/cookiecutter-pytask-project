@@ -14,7 +14,7 @@ them in reverse chronological order.
 ## 1.8.0 - 2024-12-24
 
 - {pull}`52` updates the template in many different ways. Better pre-commit hooks,
-  better integration with pixi, mypy is not optional anymore, etc..
+    better integration with pixi, mypy is not optional anymore, etc..
 
 ## 1.7.0 - 2024-05-03
 
@@ -37,12 +37,12 @@ them in reverse chronological order.
 ## 1.3.0 - 2022-11-20
 
 - {pull}`22` removes sphinx-click and renames docs environment to
-  `docs_environment.yml`.
+    `docs_environment.yml`.
 - {pull}`25` adds docsformatter.
 - {pull}`26` uses a better approach to set the initial branch.
 - {pull}`27` adds support for Python 3.11.
 - {pull}`28` does some cleaning and deprecates support for Python 3.7. Thanks
-  {user}`timmens`!
+    {user}`timmens`!
 
 ## 1.2.1 - 2022-05-13
 
@@ -62,11 +62,11 @@ them in reverse chronological order.
 ## 1.1.0 - 2022-01-16
 
 - {pull}`4` renames the cookiecutter from cookiecutter-pytask to
-  cookiecutter-pytask-project to avoid confusion with the cookiecutter for plugins. And
-  remove unnecessary packaging stuff.
+    cookiecutter-pytask-project to avoid confusion with the cookiecutter for plugins.
+    And remove unnecessary packaging stuff.
 
 ## 1.0.0 - 2022-01-05
 
 - {pull}`1` creates first release of a minimal cookiecutter template for a pytask
-  project.
+    project.
 - {pull}`2` adds more tests.

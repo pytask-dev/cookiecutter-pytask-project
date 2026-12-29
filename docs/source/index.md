@@ -16,6 +16,7 @@ The template uses [pixi](https://pixi.sh/) as the package and environment manage
 is the successor of conda/mamba/micromamba. Please, install it.
 
 !!! note
+
     Of course, the template can be used with any other package manager. But, we recommend
     pixi which can install packages from conda, PyPI, etc.. or [rye](https://rye-up.com/)
     for PyPI-only projects.
