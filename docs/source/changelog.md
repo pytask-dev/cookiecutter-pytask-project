@@ -5,6 +5,8 @@ them in reverse chronological order.
 
 ## Unreleased
 
+- [#138](https://github.com/pytask-dev/cookiecutter-pytask-project/pull/138) raises the
+    minimum supported pytask version to 0.7.0.
 - [#125](https://github.com/pytask-dev/cookiecutter-pytask-project/pull/125) requires
     Python 3.11 or newer for the template and generated projects.
 - [#70](https://github.com/pytask-dev/cookiecutter-pytask-project/pull/70) drops support
