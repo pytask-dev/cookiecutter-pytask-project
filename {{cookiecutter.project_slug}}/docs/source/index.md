@@ -5,5 +5,5 @@
 caption: 'Contents:'
 maxdepth: 1
 ---
-changes
+changelog
 ```

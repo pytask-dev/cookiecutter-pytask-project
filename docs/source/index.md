@@ -99,5 +99,5 @@ build-backend = "setuptools.build_meta"
 caption: 'Contents:'
 maxdepth: 1
 ---
-changes
+changelog
 ```
