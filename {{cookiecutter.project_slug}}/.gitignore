@@ -68,7 +68,7 @@ instance/
 # Scrapy stuff:
 .scrapy
 
-# Sphinx documentation
+# Zensical documentation
 docs/build/
 
 # PyBuilder

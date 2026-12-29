@@ -34,6 +34,9 @@ Documentation = "https://github.com/{{ cookiecutter.github_username }}/{{ cookie
 Github = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}"
 Tracker = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}/issues"
 
+[project.optional-dependencies]
+docs = ["zensical>=0.0.23"]
+
 [tool.pixi.project]
 channels = ["conda-forge"]
 platforms = ["win-64", "linux-64", "osx-64", "osx-arm64"]
@@ -48,18 +51,10 @@ pytask = ">=0.5.0"
 "{{ cookiecutter.project_slug }}" = { path = ".", editable = true }
 
 [tool.pixi.feature.docs.tasks]
-docs = "sphinx-build -b html docs/source docs/build"
+docs = "zensical build --strict"
 
 [tool.pixi.feature.docs.dependencies]
-furo = "*"
-ipython = "*"
-myst-parser = "*"
-nbsphinx = "*"
-sphinx = "*"
-sphinx-copybutton = "*"
-sphinx-design = ">=0.3"
-sphinx-toolbox = "*"
-sphinxext-opengraph = "*"
+zensical = ">=0.0.23"
 
 [tool.pixi.feature.test.tasks]
 test = "pytest --cov src --cov tests"
@@ -123,7 +118,6 @@ select = ["ALL"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["D", "ANN", "S101"]
-"docs/source/conf.py" = ["INP001"]
 
 [tool.ruff.lint.isort]
 force-single-line = true

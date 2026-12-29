@@ -34,16 +34,7 @@ email = "raabe@posteo.de"
 
 [dependency-groups]
 docs = [
-    "furo",
-    "ipython",
-    "myst-parser",
-    "nbsphinx",
-    "sphinx",
-    "sphinx-click",
-    "sphinx-copybutton",
-    "sphinx-design>=0.6.1",
-    "sphinx-toolbox",
-    "sphinxext-opengraph",
+    "zensical>=0.0.23",
 ]
 test = ["pytest", "pytest-cookies", "pytest-cov"]
 typing = ["ty>=0.0.69"]
@@ -57,7 +48,7 @@ text = "MIT"
 
 [project.urls]
 Homepage = "https://cookiecutter-pytask-project.readthedocs.io/en/latest"
-Changelog = "https://cookiecutter-pytask-project.readthedocs.io/en/latest/changes.html"
+Changelog = "https://cookiecutter-pytask-project.readthedocs.io/en/latest/changelog.html"
 Documentation = "https://cookiecutter-pytask-project.readthedocs.io/en/latest"
 Github = "https://github.com/pytask-dev/cookiecutter-pytask-project"
 Tracker = "https://github.com/pytask-dev/cookiecutter-pytask-project/issues"

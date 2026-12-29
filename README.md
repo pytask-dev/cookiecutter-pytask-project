@@ -17,5 +17,5 @@ You find the documentation at <https://cookiecutter-pytask-project.readthedocs.i
 ## Changes
 
 Consult the
-[release notes](https://cookiecutter-pytask-project.readthedocs.io/en/latest/changes.html)
+[release notes](https://cookiecutter-pytask-project.readthedocs.io/en/latest/changelog.html)
 to find out about what is new.
