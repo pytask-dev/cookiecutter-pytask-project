@@ -1,7 +1,7 @@
 site_name: "{{ cookiecutter.project_name }}"
-site_url: https://{{ cookiecutter.github_username }}.github.io/{{ cookiecutter.project_slug }}
-repo_url: https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}
-repo_name: {{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}
+site_url: "https://{{ cookiecutter.github_username }}.github.io/{{ cookiecutter.project_slug }}"
+repo_url: "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}"
+repo_name: "{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}"
 use_directory_urls: false
 docs_dir: docs/source
 site_dir: docs/build
