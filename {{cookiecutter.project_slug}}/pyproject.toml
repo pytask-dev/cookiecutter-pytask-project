@@ -45,7 +45,7 @@ platforms = ["win-64", "linux-64", "osx-64", "osx-arm64"]
 
 [tool.pixi.dependencies]
 python = "{{ cookiecutter.python_version }}.*"
-pytask = ">=0.5.0"
+pytask = ">=0.7.0"
 
 [tool.pixi.pypi-dependencies]
 "{{ cookiecutter.project_slug }}" = { path = ".", editable = true }
