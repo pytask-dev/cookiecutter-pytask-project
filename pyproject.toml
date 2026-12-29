@@ -34,16 +34,7 @@ email = "raabe@posteo.de"
 
 [dependency-groups]
 docs = [
-    "furo",
-    "ipython",
-    "myst-parser",
-    "nbsphinx",
-    "sphinx",
-    "sphinx-click",
-    "sphinx-copybutton",
-    "sphinx-design>=0.6.1",
-    "sphinx-toolbox",
-    "sphinxext-opengraph",
+    "zensical>=0.0.23",
 ]
 test = ["pytest", "pytest-cookies", "pytest-cov"]
 typing = ["ty>=0.0.69"]

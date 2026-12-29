@@ -1,0 +1,22 @@
+site_name: cookiecutter-pytask-project
+site_url: https://cookiecutter-pytask-project.readthedocs.io/en/latest
+repo_url: https://github.com/pytask-dev/cookiecutter-pytask-project
+repo_name: pytask-dev/cookiecutter-pytask-project
+use_directory_urls: false
+docs_dir: docs/source
+site_dir: docs/build
+
+nav:
+  - Home: index.md
+  - Changelog: changelog.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - toc:
+      permalink: true
