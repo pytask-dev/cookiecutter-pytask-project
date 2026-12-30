@@ -20,9 +20,12 @@ def _pre_commit_revs(path):
     for line in path.read_text(encoding="utf-8").splitlines():
         if match := _HOOK_REPO_RE.match(line):
             repo = match.group(1)
-        elif match := _HOOK_REV_RE.match(line):
-            if repo not in (None, "local", "meta"):
-                revs[repo] = match.group(1)
+        elif (match := _HOOK_REV_RE.match(line)) and repo not in (
+            None,
+            "local",
+            "meta",
+        ):
+            revs[repo] = match.group(1)
     return revs
 
 
