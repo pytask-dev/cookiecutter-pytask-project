@@ -1,12 +1,47 @@
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tomllib
+from pathlib import Path
 
 import pytest
 
 _PYTHON_VERSION = ".".join(map(str, sys.version_info[:2]))
+_ROOT = Path(__file__).resolve().parents[1]
+_HOOK_REPO_RE = re.compile(r"^\s*-\s+repo:\s+(\S+)")
+_HOOK_REV_RE = re.compile(r"^\s*rev:\s+(\S+)")
+
+
+def _pre_commit_revs(path):
+    revs = {}
+    repo = None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if match := _HOOK_REPO_RE.match(line):
+            repo = match.group(1)
+        elif (match := _HOOK_REV_RE.match(line)) and repo not in (
+            None,
+            "local",
+            "meta",
+        ):
+            revs[repo] = match.group(1)
+    return revs
+
+
+def test_template_pre_commit_hooks_match_root():
+    root_revs = _pre_commit_revs(_ROOT / ".pre-commit-config.yaml")
+    template_revs = _pre_commit_revs(
+        _ROOT / "{{cookiecutter.project_slug}}" / ".pre-commit-config.yaml"
+    )
+    shared = root_revs.keys() & template_revs.keys()
+    assert shared
+    mismatches = {
+        repo: (root_revs[repo], template_revs[repo])
+        for repo in shared
+        if root_revs[repo] != template_revs[repo]
+    }
+    assert mismatches == {}
 
 
 def _find_executable(name: str) -> str:
