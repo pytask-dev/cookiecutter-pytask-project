@@ -1,93 +1,76 @@
+[build-system]
+build-backend = "hatchling.build"
+requires = [ "hatchling" ]
+
 [project]
-name = "cookiecutter_pytask_project"
+name = "cookiecutter-pytask-project"
 version = "1.7.0"
 description = "A minimal cookiecutter template for a project with pytask."
-classifiers = [
-    "Development Status :: 3 - Alpha",
-    "Environment :: Console",
-    "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: MacOS :: MacOS X",
-    "Operating System :: Microsoft :: Windows",
-    "Operating System :: POSIX",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3 :: Only",
-    "Topic :: Scientific/Engineering",
-    "Topic :: Software Development :: Build Tools",
-]
+readme.content-type = "text/markdown"
+readme.file = "README.md"
+license.text = "MIT"
+authors = [ { name = "Tobias Raabe", email = "raabe@posteo.de" } ]
 requires-python = ">=3.11"
-dependencies = ["cookiecutter"]
-
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
-[tool.hatch.build.targets.wheel]
-only-include = ["cookiecutter.json", "hooks", "{{cookiecutter.project_slug}}"]
-
-[tool.hatch.build.targets.sdist]
-only-include = ["cookiecutter.json", "hooks", "{{cookiecutter.project_slug}}"]
-
-[[project.authors]]
-name = "Tobias Raabe"
-email = "raabe@posteo.de"
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS :: MacOS X",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Software Development :: Build Tools",
+]
+dependencies = [ "cookiecutter" ]
+urls.Changelog = "https://cookiecutter-pytask-project.readthedocs.io/en/latest/changelog.html"
+urls.Documentation = "https://cookiecutter-pytask-project.readthedocs.io/en/latest"
+urls.Github = "https://github.com/pytask-dev/cookiecutter-pytask-project"
+urls.Homepage = "https://cookiecutter-pytask-project.readthedocs.io/en/latest"
+urls.Tracker = "https://github.com/pytask-dev/cookiecutter-pytask-project/issues"
 
 [dependency-groups]
+test = [ "pytest", "pytest-cookies", "pytest-cov" ]
 docs = [
-    "zensical>=0.0.23",
+  "zensical>=0.0.23",
 ]
-test = ["pytest", "pytest-cookies", "pytest-cov"]
-typing = ["ty>=0.0.69"]
+typing = [ "ty>=0.0.69" ]
 
-[project.readme]
-file = "README.md"
-content-type = "text/markdown"
-
-[project.license]
-text = "MIT"
-
-[project.urls]
-Homepage = "https://cookiecutter-pytask-project.readthedocs.io/en/latest"
-Changelog = "https://cookiecutter-pytask-project.readthedocs.io/en/latest/changelog.html"
-Documentation = "https://cookiecutter-pytask-project.readthedocs.io/en/latest"
-Github = "https://github.com/pytask-dev/cookiecutter-pytask-project"
-Tracker = "https://github.com/pytask-dev/cookiecutter-pytask-project/issues"
-
-[tool.ty.rules]
-unused-ignore-comment = "error"
-
-[tool.ty.terminal]
-error-on-warning = true
+[tool.hatch]
+build.targets.sdist.only-include = [ "cookiecutter.json", "hooks", "{{cookiecutter.project_slug}}" ]
+build.targets.wheel.only-include = [ "cookiecutter.json", "hooks", "{{cookiecutter.project_slug}}" ]
 
 [tool.ruff]
 fix = true
 unsafe-fixes = true
-
-[tool.ruff.lint]
-extend-ignore = [
-    "CPY001", # Copyright headers are not required.
-    "COM812", # Comply with ruff-format.
-    "ISC001", # Comply with ruff-format.
+lint.select = [ "ALL" ]
+lint.extend-ignore = [
+  "COM812", # Comply with ruff-format.
+  "CPY001", # Copyright headers are not required.
+  "ISC001", # Comply with ruff-format.
 ]
-select = ["ALL"]
+lint.per-file-ignores."hooks/*" = [ "INP001" ]
+lint.per-file-ignores."hooks/post_gen_project.py" = [ "PLR0133", "S603" ]
+lint.per-file-ignores."tests/*" = [ "ANN", "D", "S101", "S603" ]
+lint.isort.force-single-line = true
+lint.pydocstyle.convention = "numpy"
 
-[tool.ruff.lint.per-file-ignores]
-"hooks/*" = ["INP001"]
-"tests/*" = ["D", "ANN", "S101", "S603"]
-"hooks/post_gen_project.py" = ["PLR0133", "S603"]
+[tool.ty]
+rules.unused-ignore-comment = "error"
+terminal.error-on-warning = true
 
-[tool.ruff.lint.isort]
-force-single-line = true
-
-[tool.ruff.lint.pydocstyle]
-convention = "numpy"
-
-[tool.pytest.ini_options]
-addopts = ["--doctest-modules"]
-testpaths = ["tests"]
-filterwarnings = [
-    "ignore: the imp module is deprecated in favour of importlib",
-    "ignore: Using or importing the ABCs from 'collections' instead of from",
-    "ignore: The (parser|symbol) module is deprecated and will be removed in future",
+[tool.pytest]
+ini_options.testpaths = [ "tests" ]
+ini_options.norecursedirs = [ ".idea" ]
+ini_options.addopts = [ "--doctest-modules" ]
+ini_options.filterwarnings = [
+  "ignore: the imp module is deprecated in favour of importlib",
+  "ignore: Using or importing the ABCs from 'collections' instead of from",
+  "ignore: The (parser|symbol) module is deprecated and will be removed in future",
 ]
-norecursedirs = [".idea"]

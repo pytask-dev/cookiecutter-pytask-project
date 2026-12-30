@@ -112,6 +112,7 @@ unsafe-fixes = true
 [tool.ruff.lint]
 extend-ignore = [
   "COM812", # Comply with ruff-format.
+  "CPY001", # Copyright headers are not required.
   "ISC001", # Comply with ruff-format.
 ]
 select = ["ALL"]

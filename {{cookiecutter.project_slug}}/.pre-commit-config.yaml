@@ -33,6 +33,10 @@ repos:
     hooks:
       - id: ruff-check
       - id: ruff-format
+-   repo: https://github.com/tox-dev/pyproject-fmt
+    rev: 6047d757bd7d8cf96bb6abdad75b15edd93f489b  # frozen: v2.31.4
+    hooks:
+    -   id: pyproject-fmt
 -   repo: https://github.com/executablebooks/mdformat
     rev: 2d496dbc18e31b83a1596685347ffe0b6041daf0  # frozen: 1.0.0
     hooks:
